@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistema Gestión de Biblioteca | Búsqueda de Libros</title>
+    <link rel="stylesheet" href="../css/estilos-busqueda-libros.css" />
+  </head>
+  <body>
+    <!-- Esta parte es el lado izquierdo (Sidebar) de navegación compartida -->
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">B</div>
+          <div>
+            <h1>Sistema Gestión<br />de Biblioteca</h1>
+            <p>Universidad de Guayaquil</p>
+          </div>
+        </div>
+
+        <p class="nav-label">MENÚ PRINCIPAL</p>
+        <nav class="navigation" aria-label="Navegación principal">
+          <a href="index.html"><span class="nav-icon">⌂</span> Inicio</a>
+          <a class="active" href="buscar.html"
+            ><span class="nav-icon">🔍</span> Buscar Libros</a
+          >
+          <a href="libros.html"><span class="nav-icon">▤</span> Libros</a>
+          <a href="prestamos.html"><span class="nav-icon">⇄</span> Préstamos</a>
+          <a href="usuarios.html"><span class="nav-icon">♙</span> Usuarios</a>
+        </nav>
+
+        <div class="sidebar-note">
+          <span class="note-dot"></span>
+          <div>
+            <strong>Área de biblioteca</strong>
+            <small>Consulta y catálogo público</small>
+          </div>
+        </div>
+      </aside>
+
+      <!-- El cuerpo de Búsqueda de Libros -->
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">SISTEMA DE GESTIÓN</p>
+            <h2>Búsqueda de libros</h2>
+          </div>
+          <div class="topbar-tag">Universidad de Guayaquil</div>
+        </header>
+
+        <section class="intro">
+          <div>
+            <h3>Catálogo y consulta de disponibilidad</h3>
+            <p>
+              Búsqueda bibliográfica por título, autor o categoría con
+              verificación de stock para préstamos en tiempo real.
+            </p>
+          </div>
+          <div class="date-chip">Primer parcial · Módulo Juan Diego Molina</div>
+        </section>
+
+        <!-- Resumen de catálogo (KPIs) -->
+        <section class="summary-grid" aria-label="Resumen de libros">
+          <article class="summary-card">
+            <span class="summary-label">Títulos catalogados</span>
+            <strong>06</strong>
+            <small>Libros en el acervo físico</small>
+          </article>
+
+          <article class="summary-card">
+            <span class="summary-label">Ejemplares disponibles</span>
+            <strong>15</strong>
+            <small>Listos para préstamo en sala o domicilio</small>
+          </article>
+
+          <article class="summary-card">
+            <span class="summary-label">Categorías activas</span>
+            <strong>04</strong>
+            <small>Clasificación temática de biblioteca</small>
+          </article>
+        </section>
+
+        <!-- Panel 01: Filtros de Búsqueda -->
+        <section class="panel" id="criterios-busqueda">
+          <div class="section-heading">
+            <div>
+              <span class="section-kicker">FILTROS AVANZADOS</span>
+              <h3>Criterios de búsqueda</h3>
+              <p>
+                Ingresa palabras clave o selecciona criterios específicos para
+                consultar el inventario.
+              </p>
+            </div>
+            <span class="section-number">01</span>
+          </div>
+
+          <!-- Mensaje de validación -->
+          <div
+            id="alerta-feedback"
+            class="alerta-feedback"
+            role="alert"
+            aria-live="polite"
+          ></div>
+
+          <form class="search-form" id="form-busqueda-libros" novalidate>
+            <div class="search-primary-row">
+              <div style="flex: 1">
+                <input
+                  type="text"
+                  id="campo-busqueda"
+                  placeholder="Buscar por título, autor, categoría o ISBN..."
+                />
+                <span id="error-busqueda" class="mensaje-error"></span>
+              </div>
+              <div>
+                <button type="submit" class="button-primary">Buscar</button>
+              </div>
+            </div>
+
+            <div class="filters-grid">
+              <label>
+                Categoría
+                <select id="filtro-categoria">
+                  <option value="todos">Todas las categorías</option>
+                  <option value="Ingeniería de Software">
+                    Ingeniería de Software
+                  </option>
+                  <option value="Bases de Datos">Bases de Datos</option>
+                  <option value="Literatura">Literatura</option>
+                  <option value="Psicología">Psicología</option>
+                </select>
+                <span id="error-categoria" class="mensaje-error"></span>
+              </label>
+
+              <label>
+                Autor
+                <select id="filtro-autor">
+                  <option value="todos">Todos los autores</option>
+                  <option value="Robert C. Martin">Robert C. Martin</option>
+                  <option value="Abraham Silberschatz">
+                    Abraham Silberschatz
+                  </option>
+                  <option value="Gabriel García Márquez">
+                    Gabriel García Márquez
+                  </option>
+                  <option value="Miguel de Cervantes">
+                    Miguel de Cervantes
+                  </option>
+                  <option value="Daniel Goleman">Daniel Goleman</option>
+                  <option value="Antoine de Saint-Exupéry">
+                    Antoine de Saint-Exupéry
+                  </option>
+                </select>
+                <span id="error-autor" class="mensaje-error"></span>
+              </label>
+
+              <label>
+                Disponibilidad
+                <select id="filtro-disponibilidad">
+                  <option value="todos">Todos los estados</option>
+                  <option value="disponible">Solo disponibles</option>
+                  <option value="prestamo">En préstamo</option>
+                </select>
+                <span id="error-disponibilidad" class="mensaje-error"></span>
+              </label>
+
+              <div class="filter-action">
+                <button type="button" class="button-secondary" id="btn-limpiar">
+                  Limpiar
+                </button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <!-- Panel 02: Resultados del Catálogo -->
+        <section class="panel" id="catalogo-libros">
+          <div class="section-heading">
+            <div>
+              <span class="section-kicker">CATÁLOGO DISPONIBLE</span>
+              <h3>Resultados de la búsqueda</h3>
+              <p>
+                Listado de libros físicos encontrados según los criterios
+                seleccionados.
+              </p>
+            </div>
+            <span class="section-number">02</span>
+          </div>
+
+          <div class="table-tools">
+            <span class="table-caption"
+              >Libros en acervo (<span id="contador-libros">6</span>)</span
+            >
+            <div class="view-switcher">
+              <button
+                type="button"
+                class="view-btn active"
+                id="btn-grid"
+                onclick="alternarVista('grid')"
+              >
+                ▦ Tarjetas
+              </button>
+              <button
+                type="button"
+                class="view-btn"
+                id="btn-tabla"
+                onclick="alternarVista('tabla')"
+              >
+                ▤ Tabla
+              </button>
+            </div>
+          </div>
+
+          <!-- Vista 1: Tarjetas de Libros -->
+          <div class="books-grid" id="vista-cards">
+            <!-- Libro 1 -->
+            <article
+              class="book-card"
+              data-titulo="Clean Code"
+              data-autor="Robert C. Martin"
+              data-categoria="Ingeniería de Software"
+              data-estado="disponible"
+              data-isbn="978-0132350884"
+            >
+              <div class="book-card-header">
+                <span class="book-badge-category">Ingeniería de Software</span>
+                <span class="status status-active">Disponible (5)</span>
+              </div>
+              <h4>Clean Code</h4>
+              <p class="author">Por Robert C. Martin</p>
+              <div class="book-card-meta">
+                <div class="meta-item">
+                  <small>Editorial</small>
+                  <span>Prentice Hall</span>
+                </div>
+                <div class="meta-item">
+                  <small>Ubicación</small>
+                  <span>Estante A-101</span>
+                </div>
+              </div>
+              <div class="book-card-actions">
+                <button
+                  type="button"
+                  class="button-secondary"
+                  onclick="
+                    abrirFicha(
+                      '978-0132350884',
+                      'Clean Code',
+                      'Robert C. Martin',
+                      'Ingeniería de Software',
+                      'Prentice Hall',
+                      'Estante A-101',
+                      5,
+                      'Disponible',
+                      'Manual imprescindible sobre desarrollo ágil, principios SOLID y técnicas de refactorización.',
+                    )
+                  "
+                >
+                  Ficha
+                </button>
+                <a href="prestamos.html" class="button-primary">Prestar</a>
+              </div>
+            </article>
+
+            <!-- Libro 2 -->
+            <article
+              class="book-card"
+              data-titulo="Fundamentos de BD"
+              data-autor="Abraham Silberschatz"
+              data-categoria="Bases de Datos"
+              data-estado="disponible"
+              data-isbn="978-8448156459"
+            >
+              <div class="book-card-header">
+                <span class="book-badge-category">Bases de Datos</span>
+                <span class="status status-active">Disponible (3)</span>
+              </div>
+              <h4>Fundamentos de BD</h4>
+              <p class="author">Por Abraham Silberschatz</p>
+              <div class="book-card-meta">
+                <div class="meta-item">
+                  <small>Editorial</small>
+                  <span>McGraw-Hill</span>
+                </div>
+                <div class="meta-item">
+                  <small>Ubicación</small>
+                  <span>Estante B-204</span>
+                </div>
+              </div>
+              <div class="book-card-actions">
+                <button
+                  type="button"
+                  class="button-secondary"
+                  onclick="
+                    abrirFicha(
+                      '978-8448156459',
+                      'Fundamentos de BD',
+                      'Abraham Silberschatz',
+                      'Bases de Datos',
+                      'McGraw-Hill',
+                      'Estante B-204',
+                      3,
+                      'Disponible',
+                      'Fundamentos de bases de datos relacionales, SQL, normalización y transacciones ACID.',
+                    )
+                  "
+                >
+                  Ficha
+                </button>
+                <a href="prestamos.html" class="button-primary">Prestar</a>
+              </div>
+            </article>
+
+            <!-- Libro 3 -->
+            <article
+              class="book-card"
+              data-titulo="Cien años de soledad"
+              data-autor="Gabriel García Márquez"
+              data-categoria="Literatura"
+              data-estado="prestamo"
+              data-isbn="978-8497592208"
+            >
+              <div class="book-card-header">
+                <span class="book-badge-category">Literatura</span>
+                <span class="status status-borrowed">En préstamo (0)</span>
+              </div>
+              <h4>Cien años de soledad</h4>
+              <p class="author">Por Gabriel García Márquez</p>
+              <div class="book-card-meta">
+                <div class="meta-item">
+                  <small>Editorial</small>
+                  <span>Debolsillo</span>
+                </div>
+                <div class="meta-item">
+                  <small>Ubicación</small>
+                  <span>Estante C-302</span>
+                </div>
+              </div>
+              <div class="book-card-actions">
+                <button
+                  type="button"
+                  class="button-secondary"
+                  onclick="
+                    abrirFicha(
+                      '978-8497592208',
+                      'Cien años de soledad',
+                      'Gabriel García Márquez',
+                      'Literatura',
+                      'Debolsillo',
+                      'Estante C-302',
+                      0,
+                      'En préstamo',
+                      'Crónica de la familia Buendía en el pueblo de Macondo. Obra cumbre de la literatura hispanoamericana.',
+                    )
+                  "
+                >
+                  Ficha
+                </button>
+                <button
+                  type="button"
+                  class="button-secondary"
+                  disabled
+                  style="opacity: 0.6; cursor: not-allowed"
+                >
+                  Agotado
+                </button>
+              </div>
+            </article>
+
+            <!-- Libro 4 -->
+            <article
+              class="book-card"
+              data-titulo="Don Quijote de la Mancha"
+              data-autor="Miguel de Cervantes"
+              data-categoria="Literatura"
+              data-estado="disponible"
+              data-isbn="978-8424116286"
+            >
+              <div class="book-card-header">
+                <span class="book-badge-category">Literatura</span>
+                <span class="status status-active">Disponible (2)</span>
+              </div>
+              <h4>Don Quijote de la Mancha</h4>
+              <p class="author">Por Miguel de Cervantes</p>
+              <div class="book-card-meta">
+                <div class="meta-item">
+                  <small>Editorial</small>
+                  <span>Cátedra</span>
+                </div>
+                <div class="meta-item">
+                  <small>Ubicación</small>
+                  <span>Estante C-305</span>
+                </div>
+              </div>
+              <div class="book-card-actions">
+                <button
+                  type="button"
+                  class="button-secondary"
+                  onclick="
+                    abrirFicha(
+                      '978-8424116286',
+                      'Don Quijote de la Mancha',
+                      'Miguel de Cervantes',
+                      'Literatura',
+                      'Cátedra',
+                      'Estante C-305',
+                      2,
+                      'Disponible',
+                      'Aventuras del ingenioso hidalgo Don Quijote y Sancho Panza.',
+                    )
+                  "
+                >
+                  Ficha
+                </button>
+                <a href="prestamos.html" class="button-primary">Prestar</a>
+              </div>
+            </article>
+
+            <!-- Libro 5 -->
+            <article
+              class="book-card"
+              data-titulo="Inteligencia emocional"
+              data-autor="Daniel Goleman"
+              data-categoria="Psicología"
+              data-estado="prestamo"
+              data-isbn="978-8472453715"
+            >
+              <div class="book-card-header">
+                <span class="book-badge-category">Psicología</span>
+                <span class="status status-borrowed">En préstamo (1)</span>
+              </div>
+              <h4>Inteligencia emocional</h4>
+              <p class="author">Por Daniel Goleman</p>
+              <div class="book-card-meta">
+                <div class="meta-item">
+                  <small>Editorial</small>
+                  <span>Kairós</span>
+                </div>
+                <div class="meta-item">
+                  <small>Ubicación</small>
+                  <span>Estante D-108</span>
+                </div>
+              </div>
+              <div class="book-card-actions">
+                <button
+                  type="button"
+                  class="button-secondary"
+                  onclick="
+                    abrirFicha(
+                      '978-8472453715',
+                      'Inteligencia emocional',
+                      'Daniel Goleman',
+                      'Psicología',
+                      'Kairós',
+                      'Estante D-108',
+                      1,
+                      'En préstamo',
+                      'Importancia del autoconocimiento, la empatía y la gestión de emociones frente al cociente intelectual tradicional.',
+                    )
+                  "
+                >
+                  Ficha
+                </button>
+                <a href="prestamos.html" class="button-primary">Prestar</a>
+              </div>
+            </article>
+
+            <!-- Libro 6 -->
+            <article
+              class="book-card"
+              data-titulo="El principito"
+              data-autor="Antoine de Saint-Exupéry"
+              data-categoria="Literatura"
+              data-estado="disponible"
+              data-isbn="978-0156012195"
+            >
+              <div class="book-card-header">
+                <span class="book-badge-category">Literatura</span>
+                <span class="status status-active">Disponible (4)</span>
+              </div>
+              <h4>El principito</h4>
+              <p class="author">Por Antoine de Saint-Exupéry</p>
+              <div class="book-card-meta">
+                <div class="meta-item">
+                  <small>Editorial</small>
+                  <span>Reynal & Hitchcock</span>
+                </div>
+                <div class="meta-item">
+                  <small>Ubicación</small>
+                  <span>Estante C-310</span>
+                </div>
+              </div>
+              <div class="book-card-actions">
+                <button
+                  type="button"
+                  class="button-secondary"
+                  onclick="
+                    abrirFicha(
+                      '978-0156012195',
+                      'El principito',
+                      'Antoine de Saint-Exupéry',
+                      'Literatura',
+                      'Reynal & Hitchcock',
+                      'Estante C-310',
+                      4,
+                      'Disponible',
+                      'Novela poética sobre la infancia, la amistad y los valores humanos.',
+                    )
+                  "
+                >
+                  Ficha
+                </button>
+                <a href="prestamos.html" class="button-primary">Prestar</a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Vista 2: Tabla de Datos -->
+          <div class="table-wrap" id="vista-tabla" style="display: none">
+            <table>
+              <thead>
+                <tr>
+                  <th>ISBN</th>
+                  <th>Título</th>
+                  <th>Autor</th>
+                  <th>Categoría</th>
+                  <th>Editorial</th>
+                  <th>Ubicación</th>
+                  <th>Stock</th>
+                  <th>Estado</th>
+                  <th>Acción</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-libros">
+                <tr
+                  data-titulo="Clean Code"
+                  data-autor="Robert C. Martin"
+                  data-categoria="Ingeniería de Software"
+                  data-estado="disponible"
+                  data-isbn="978-0132350884"
+                >
+                  <td>978-0132350884</td>
+                  <td><strong>Clean Code</strong></td>
+                  <td>Robert C. Martin</td>
+                  <td>Ingeniería de Software</td>
+                  <td>Prentice Hall</td>
+                  <td>Estante A-101</td>
+                  <td>5</td>
+                  <td><span class="status status-active">Disponible</span></td>
+                  <td>
+                    <button
+                      type="button"
+                      class="btn-mini"
+                      onclick="
+                        abrirFicha(
+                          '978-0132350884',
+                          'Clean Code',
+                          'Robert C. Martin',
+                          'Ingeniería de Software',
+                          'Prentice Hall',
+                          'Estante A-101',
+                          5,
+                          'Disponible',
+                          'Manual imprescindible sobre desarrollo ágil, principios SOLID y técnicas de refactorización.',
+                        )
+                      "
+                    >
+                      Detalle
+                    </button>
+                  </td>
+                </tr>
+                <tr
+                  data-titulo="Fundamentos de BD"
+                  data-autor="Abraham Silberschatz"
+                  data-categoria="Bases de Datos"
+                  data-estado="disponible"
+                  data-isbn="978-8448156459"
+                >
+                  <td>978-8448156459</td>
+                  <td><strong>Fundamentos de BD</strong></td>
+                  <td>Abraham Silberschatz</td>
+                  <td>Bases de Datos</td>
+                  <td>McGraw-Hill</td>
+                  <td>Estante B-204</td>
+                  <td>3</td>
+                  <td><span class="status status-active">Disponible</span></td>
+                  <td>
+                    <button
+                      type="button"
+                      class="btn-mini"
+                      onclick="
+                        abrirFicha(
+                          '978-8448156459',
+                          'Fundamentos de BD',
+                          'Abraham Silberschatz',
+                          'Bases de Datos',
+                          'McGraw-Hill',
+                          'Estante B-204',
+                          3,
+                          'Disponible',
+                          'Fundamentos de bases de datos relacionales, SQL, normalización y transacciones ACID.',
+                        )
+                      "
+                    >
+                      Detalle
+                    </button>
+                  </td>
+                </tr>
+                <tr
+                  data-titulo="Cien años de soledad"
+                  data-autor="Gabriel García Márquez"
+                  data-categoria="Literatura"
+                  data-estado="prestamo"
+                  data-isbn="978-8497592208"
+                >
+                  <td>978-8497592208</td>
+                  <td><strong>Cien años de soledad</strong></td>
+                  <td>Gabriel García Márquez</td>
+                  <td>Literatura</td>
+                  <td>Debolsillo</td>
+                  <td>Estante C-302</td>
+                  <td>0</td>
+                  <td>
+                    <span class="status status-borrowed">En préstamo</span>
+                  </td>
+                  <td>
+                    <button
+                      type="button"
+                      class="btn-mini"
+                      onclick="
+                        abrirFicha(
+                          '978-8497592208',
+                          'Cien años de soledad',
+                          'Gabriel García Márquez',
+                          'Literatura',
+                          'Debolsillo',
+                          'Estante C-302',
+                          0,
+                          'En préstamo',
+                          'Crónica de la familia Buendía en el pueblo de Macondo. Obra cumbre de la literatura hispanoamericana.',
+                        )
+                      "
+                    >
+                      Detalle
+                    </button>
+                  </td>
+                </tr>
+                <tr
+                  data-titulo="Don Quijote de la Mancha"
+                  data-autor="Miguel de Cervantes"
+                  data-categoria="Literatura"
+                  data-estado="disponible"
+                  data-isbn="978-8424116286"
+                >
+                  <td>978-8424116286</td>
+                  <td><strong>Don Quijote de la Mancha</strong></td>
+                  <td>Miguel de Cervantes</td>
+                  <td>Literatura</td>
+                  <td>Cátedra</td>
+                  <td>Estante C-305</td>
+                  <td>2</td>
+                  <td><span class="status status-active">Disponible</span></td>
+                  <td>
+                    <button
+                      type="button"
+                      class="btn-mini"
+                      onclick="
+                        abrirFicha(
+                          '978-8424116286',
+                          'Don Quijote de la Mancha',
+                          'Miguel de Cervantes',
+                          'Literatura',
+                          'Cátedra',
+                          'Estante C-305',
+                          2,
+                          'Disponible',
+                          'Aventuras del ingenioso hidalgo Don Quijote y Sancho Panza.',
+                        )
+                      "
+                    >
+                      Detalle
+                    </button>
+                  </td>
+                </tr>
+                <tr
+                  data-titulo="Inteligencia emocional"
+                  data-autor="Daniel Goleman"
+                  data-categoria="Psicología"
+                  data-estado="prestamo"
+                  data-isbn="978-8472453715"
+                >
+                  <td>978-8472453715</td>
+                  <td><strong>Inteligencia emocional</strong></td>
+                  <td>Daniel Goleman</td>
+                  <td>Psicología</td>
+                  <td>Kairós</td>
+                  <td>Estante D-108</td>
+                  <td>1</td>
+                  <td>
+                    <span class="status status-borrowed">En préstamo</span>
+                  </td>
+                  <td>
+                    <button
+                      type="button"
+                      class="btn-mini"
+                      onclick="
+                        abrirFicha(
+                          '978-8472453715',
+                          'Inteligencia emocional',
+                          'Daniel Goleman',
+                          'Psicología',
+                          'Kairós',
+                          'Estante D-108',
+                          1,
+                          'En préstamo',
+                          'Importancia del autoconocimiento, la empatía y la gestión de emociones frente al cociente intelectual tradicional.',
+                        )
+                      "
+                    >
+                      Detalle
+                    </button>
+                  </td>
+                </tr>
+                <tr
+                  data-titulo="El principito"
+                  data-autor="Antoine de Saint-Exupéry"
+                  data-categoria="Literatura"
+                  data-estado="disponible"
+                  data-isbn="978-0156012195"
+                >
+                  <td>978-0156012195</td>
+                  <td><strong>El principito</strong></td>
+                  <td>Antoine de Saint-Exupéry</td>
+                  <td>Literatura</td>
+                  <td>Reynal & Hitchcock</td>
+                  <td>Estante C-310</td>
+                  <td>4</td>
+                  <td><span class="status status-active">Disponible</span></td>
+                  <td>
+                    <button
+                      type="button"
+                      class="btn-mini"
+                      onclick="
+                        abrirFicha(
+                          '978-0156012195',
+                          'El principito',
+                          'Antoine de Saint-Exupéry',
+                          'Literatura',
+                          'Reynal & Hitchcock',
+                          'Estante C-310',
+                          4,
+                          'Disponible',
+                          'Novela poética sobre la infancia, la amistad y los valores humanos.',
+                        )
+                      "
+                    >
+                      Detalle
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="empty-state" id="sin-resultados" style="display: none">
+            No se encontraron libros que coincidan con los criterios de
+            búsqueda.
+          </p>
+
+          <p class="note">
+            Los registros de disponibilidad se actualizan de forma demostrativa;
+            la persistencia se conectará en el segundo parcial.
+          </p>
+        </section>
+
+        <footer class="footer">
+          <span>Sistema Gestión de Biblioteca</span>
+          <span>Universidad de Guayaquil</span>
+        </footer>
+      </main>
+    </div>
+
+    <!-- Modal de Ficha Técnica -->
+    <div class="modal-overlay" id="modal-ficha">
+      <div
+        class="modal-card"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="m-titulo"
+      >
+        <div class="modal-header">
+          <h4>Ficha Técnica Bibliográfica</h4>
+          <button
+            type="button"
+            class="modal-close"
+            onclick="cerrarFicha()"
+            aria-label="Cerrar modal"
+          >
+            &times;
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="modal-grid">
+            <div>
+              <small>Título</small>
+              <p><strong id="m-titulo">-</strong></p>
+            </div>
+            <div>
+              <small>Autor</small>
+              <p id="m-autor">-</p>
+            </div>
+            <div>
+              <small>ISBN</small>
+              <p id="m-isbn">-</p>
+            </div>
+            <div>
+              <small>Categoría</small>
+              <p id="m-categoria">-</p>
+            </div>
+            <div>
+              <small>Editorial</small>
+              <p id="m-editorial">-</p>
+            </div>
+            <div>
+              <small>Ubicación</small>
+              <p id="m-ubicacion">-</p>
+            </div>
+            <div>
+              <small>Stock Disponible</small>
+              <p id="m-stock">-</p>
+            </div>
+            <div>
+              <small>Disponibilidad</small>
+              <p id="m-estado">-</p>
+            </div>
+          </div>
+
+          <div class="modal-synopsis">
+            <small>Reseña</small>
+            <p id="m-sinopsis">-</p>
+          </div>
+
+          <div class="modal-actions">
+            <button
+              type="button"
+              class="button-secondary"
+              onclick="cerrarFicha()"
+            >
+              Cerrar
+            </button>
+            <a href="prestamos.html" id="m-btn-prestar" class="button-primary"
+              >Ir a Préstamos</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Script del módulo -->
+    <script src="../js/validaciones-busqueda.js"></script>
+  </body>
+</html>

@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Administración de Libros | Sistema de Biblioteca</title>
+    <link rel="stylesheet" href="../css/estilos-libros.css" />
+  </head>
+  <body>
+    <!-- Esta parte es el lado izquierdo de Lista Libros Prestamos Usuarios e Inicio -->
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">B</div>
+          <div>
+            <h1>Sistema Gestión<br />de Biblioteca</h1>
+            <p>Universidad de Guayaquil</p>
+          </div>
+        </div>
+
+        <p class="nav-label">MENÚ PRINCIPAL</p>
+        <nav class="navigation" aria-label="Navegación principal">
+          <a href="index.html"><span class="nav-icon">⌂</span> Inicio</a>
+          <a href="buscar.html"
+            ><span class="nav-icon">🔍</span> Buscar Libros</a
+          >
+          <a class="active" href="libros.html"
+            ><span class="nav-icon">▤</span> Libros</a
+          >
+          <a href="prestamos.html"><span class="nav-icon">⇄</span> Préstamos</a>
+          <a href="usuarios.html"><span class="nav-icon">♙</span> Usuarios</a>
+        </nav>
+
+        <div class="sidebar-note">
+          <span class="note-dot"></span>
+          <div>
+            <strong>Área de biblioteca</strong>
+            <small>Gestión de catálogo y circulación</small>
+          </div>
+        </div>
+      </aside>
+
+      <!-- El cuerpo de Administración de Libros -->
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">SISTEMA DE GESTIÓN</p>
+            <h2>Administración de libros</h2>
+          </div>
+          <div class="topbar-tag">Universidad de Guayaquil</div>
+        </header>
+
+        <section class="intro">
+          <div>
+            <h3>Gestión de catálogo bibliográfico</h3>
+            <p>
+              Registro, edición, baja y clasificación por categoría, autor y
+              editorial (Base CRUD - 2do Parcial).
+            </p>
+          </div>
+          <div class="date-chip">Primer parcial · Vista de diseño</div>
+        </section>
+
+        <!-- Botones superiores para cambiar de sección sin saturar la pantalla -->
+        <div class="barra-vistas">
+          <button
+            type="button"
+            class="btn-vista activo"
+            onclick="mostrarSeccion('sec-registrar', this)"
+          >
+            Registrar / Editar
+          </button>
+          <button
+            type="button"
+            class="btn-vista"
+            onclick="mostrarSeccion('sec-catalogo', this)"
+          >
+            Ver Libros
+          </button>
+          <button
+            type="button"
+            class="btn-vista"
+            onclick="mostrarSeccion('sec-clasificacion', this)"
+          >
+            Categoría / Autor / Editorial
+          </button>
+        </div>
+
+        <!-- Sección registrar y editar -->
+        <section id="sec-registrar" class="panel-modulo vista-activa">
+          <h4>Registrar / Editar Libro</h4>
+
+          <!-- Mensaje del formulario -->
+          <div
+            id="alerta-libro"
+            class="alerta-feedback"
+            role="alert"
+            aria-live="polite"
+          ></div>
+
+          <form class="form-libro" id="form-libro" novalidate>
+            <div class="campo">
+              <label for="isbn">ISBN</label>
+              <input type="text" id="isbn" placeholder="Ej. 978-0132350884" />
+              <span id="error-isbn" class="mensaje-error"></span>
+            </div>
+            <div class="campo">
+              <label for="titulo">Título</label>
+              <input type="text" id="titulo" placeholder="Título del libro" />
+              <span id="error-titulo" class="mensaje-error"></span>
+            </div>
+            <div class="campo">
+              <label for="categoria">Categoría</label>
+              <select id="categoria">
+                <option value="">Seleccionar categoría</option>
+                <option value="Ingeniería de Software">
+                  Ingeniería de Software
+                </option>
+                <option value="Bases de Datos">Bases de Datos</option>
+                <option value="Literatura">Literatura</option>
+                <option value="Psicología">Psicología</option>
+              </select>
+              <span id="error-categoria" class="mensaje-error"></span>
+            </div>
+            <div class="campo">
+              <label for="autor">Autor</label>
+              <select id="autor">
+                <option value="">Seleccionar autor</option>
+                <option value="Robert C. Martin">Robert C. Martin</option>
+                <option value="Abraham Silberschatz">
+                  Abraham Silberschatz
+                </option>
+                <option value="Gabriel García Márquez">
+                  Gabriel García Márquez
+                </option>
+                <option value="Miguel de Cervantes">Miguel de Cervantes</option>
+                <option value="Daniel Goleman">Daniel Goleman</option>
+                <option value="Antoine de Saint-Exupéry">
+                  Antoine de Saint-Exupéry
+                </option>
+              </select>
+              <span id="error-autor" class="mensaje-error"></span>
+            </div>
+            <div class="campo">
+              <label for="editorial">Editorial</label>
+              <select id="editorial">
+                <option value="">Seleccionar editorial</option>
+                <option value="Prentice Hall">Prentice Hall</option>
+                <option value="McGraw-Hill">McGraw-Hill</option>
+                <option value="Debolsillo">Debolsillo</option>
+                <option value="Cátedra">Cátedra</option>
+                <option value="Kairós">Kairós</option>
+                <option value="Reynal & Hitchcock">Reynal & Hitchcock</option>
+              </select>
+              <span id="error-editorial" class="mensaje-error"></span>
+            </div>
+            <div class="campo">
+              <label for="ejemplares">Ejemplares</label>
+              <input
+                type="text"
+                id="ejemplares"
+                inputmode="numeric"
+                placeholder="Ej. 5"
+              />
+              <span id="error-ejemplares" class="mensaje-error"></span>
+            </div>
+            <div class="acciones-form">
+              <button
+                type="submit"
+                class="btn-principal"
+                id="btn-guardar-libro"
+              >
+                Guardar Libro
+              </button>
+              <button
+                type="button"
+                class="btn-secundario"
+                id="btn-limpiar-libro"
+              >
+                Limpiar
+              </button>
+              <span
+                id="msg-form-libro"
+                class="form-feedback"
+                aria-live="polite"
+              ></span>
+            </div>
+          </form>
+        </section>
+
+        <!-- Sección catálogo de libros -->
+        <section id="sec-catalogo" class="panel-modulo vista-oculta">
+          <section class="summary-grid" aria-label="Resumen de libros">
+            <article class="summary-card">
+              <span class="summary-label">Libros registrados</span>
+              <strong>06</strong>
+              <small>Registros del catálogo base</small>
+            </article>
+            <article class="summary-card">
+              <span class="summary-label">Ejemplares disponibles</span>
+              <strong>15</strong>
+              <small>Datos demostrativos</small>
+            </article>
+          </section>
+
+          <h4>Catálogo de Libros</h4>
+          <div class="tabla-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ISBN</th>
+                  <th>Título</th>
+                  <th>Categoría</th>
+                  <th>Autor</th>
+                  <th>Editorial</th>
+                  <th>Cant.</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>978-0132350884</td>
+                  <td>Clean Code</td>
+                  <td>Ingeniería de Software</td>
+                  <td>Robert C. Martin</td>
+                  <td>Prentice Hall</td>
+                  <td>5</td>
+                  <td><span class="status status-active">Disponible</span></td>
+                  <td>
+                    <button
+                      type="button"
+                      class="btn-mini"
+                      onclick="irAEditar(this)"
+                    >
+                      Editar
+                    </button>
+                    <button type="button" class="btn-mini peligro">
+                      Dar de baja
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>978-8448156459</td>
+                  <td>Fundamentos de BD</td>
+                  <td>Bases de Datos</td>
+                  <td>Abraham Silberschatz</td>
+                  <td>McGraw-Hill</td>
+                  <td>3</td>
+                  <td><span class="status status-active">Disponible</span></td>
+                  <td>
+                    <button
+                      type="button"
+                      class="btn-mini"
+                      onclick="irAEditar(this)"
+                    >
+                      Editar
+                    </button>
+                    <button type="button" class="btn-mini peligro">
+                      Dar de baja
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>978-8497592208</td>
+                  <td>Cien años de soledad</td>
+                  <td>Literatura</td>
+                  <td>Gabriel García Márquez</td>
+                  <td>Debolsillo</td>
+                  <td>0</td>
+                  <td>
+                    <span class="status status-borrowed">En préstamo</span>
+                  </td>
+                  <td>
+                    <button
+                      type="button"
+                      class="btn-mini"
+                      onclick="irAEditar(this)"
+                    >
+                      Editar
+                    </button>
+                    <button type="button" class="btn-mini peligro">
+                      Dar de baja
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>978-8424116286</td>
+                  <td>Don Quijote de la Mancha</td>
+                  <td>Literatura</td>
+                  <td>Miguel de Cervantes</td>
+                  <td>Cátedra</td>
+                  <td>2</td>
+                  <td><span class="status status-active">Disponible</span></td>
+                  <td>
+                    <button
+                      type="button"
+                      class="btn-mini"
+                      onclick="irAEditar(this)"
+                    >
+                      Editar
+                    </button>
+                    <button type="button" class="btn-mini peligro">
+                      Dar de baja
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>978-8472453715</td>
+                  <td>Inteligencia emocional</td>
+                  <td>Psicología</td>
+                  <td>Daniel Goleman</td>
+                  <td>Kairós</td>
+                  <td>1</td>
+                  <td>
+                    <span class="status status-borrowed">En préstamo</span>
+                  </td>
+                  <td>
+                    <button
+                      type="button"
+                      class="btn-mini"
+                      onclick="irAEditar(this)"
+                    >
+                      Editar
+                    </button>
+                    <button type="button" class="btn-mini peligro">
+                      Dar de baja
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>978-0156012195</td>
+                  <td>El principito</td>
+                  <td>Literatura</td>
+                  <td>Antoine de Saint-Exupéry</td>
+                  <td>Reynal &amp; Hitchcock</td>
+                  <td>4</td>
+                  <td><span class="status status-active">Disponible</span></td>
+                  <td>
+                    <button
+                      type="button"
+                      class="btn-mini"
+                      onclick="irAEditar(this)"
+                    >
+                      Editar
+                    </button>
+                    <button type="button" class="btn-mini peligro">
+                      Dar de baja
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Sección clasificación -->
+        <section id="sec-clasificacion" class="panel-modulo vista-oculta">
+          <h4>Categorías, Autores y Editoriales</h4>
+          <div
+            id="alerta-clasif"
+            class="alerta-feedback"
+            role="alert"
+            aria-live="polite"
+          ></div>
+          <div class="grid-3">
+            <div class="caja-clasif">
+              <h5>Categorías</h5>
+              <div class="fila-agregar">
+                <input
+                  type="text"
+                  id="nueva-categoria"
+                  placeholder="Nueva categoría"
+                />
+                <button
+                  type="button"
+                  class="btn-principal"
+                  id="btn-add-categoria"
+                >
+                  +
+                </button>
+              </div>
+              <span id="error-nueva-categoria" class="mensaje-error"></span>
+              <ul id="lista-categorias">
+                <li>Ingeniería de Software</li>
+                <li>Bases de Datos</li>
+                <li>Literatura</li>
+                <li>Psicología</li>
+              </ul>
+            </div>
+
+            <div class="caja-clasif">
+              <h5>Autores</h5>
+              <div class="fila-agregar">
+                <input type="text" id="nuevo-autor" placeholder="Nuevo autor" />
+                <button type="button" class="btn-principal" id="btn-add-autor">
+                  +
+                </button>
+              </div>
+              <span id="error-nuevo-autor" class="mensaje-error"></span>
+              <ul id="lista-autores">
+                <li>Robert C. Martin</li>
+                <li>Abraham Silberschatz</li>
+                <li>Gabriel García Márquez</li>
+                <li>Miguel de Cervantes</li>
+                <li>Daniel Goleman</li>
+                <li>Antoine de Saint-Exupéry</li>
+              </ul>
+            </div>
+
+            <div class="caja-clasif">
+              <h5>Editoriales</h5>
+              <div class="fila-agregar">
+                <input
+                  type="text"
+                  id="nueva-editorial"
+                  placeholder="Nueva editorial"
+                />
+                <button
+                  type="button"
+                  class="btn-principal"
+                  id="btn-add-editorial"
+                >
+                  +
+                </button>
+              </div>
+              <span id="error-nueva-editorial" class="mensaje-error"></span>
+              <ul id="lista-editoriales">
+                <li>Prentice Hall</li>
+                <li>McGraw-Hill</li>
+                <li>Debolsillo</li>
+                <li>Cátedra</li>
+                <li>Kairós</li>
+                <li>Reynal &amp; Hitchcock</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <footer class="footer">
+          <span>Sistema Gestión de Biblioteca</span>
+          <span>Universidad de Guayaquil</span>
+        </footer>
+      </main>
+    </div>
+
+    <script src="../js/validaciones-libros.js"></script>
+  </body>
+</html>

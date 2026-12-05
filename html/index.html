@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inicio | Sistema de Gestión de Biblioteca UG</title>
+    <!-- Hoja de estilos del módulo de inicio -->
+    <link rel="stylesheet" href="../css/estilos-index.css" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- Barra lateral izquierda -->
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">B</div>
+          <div>
+            <h1>Sistema Gestión<br />de Biblioteca</h1>
+            <p>Universidad de Guayaquil</p>
+          </div>
+        </div>
+
+        <p class="nav-label">MENÚ PRINCIPAL</p>
+        <nav class="navigation" aria-label="Navegación principal">
+          <a class="active" href="index.html"
+            ><span class="nav-icon">⌂</span> Inicio</a
+          >
+          <a href="buscar.html"
+            ><span class="nav-icon">🔍</span> Buscar Libros</a
+          >
+          <a href="libros.html"><span class="nav-icon">▤</span> Libros</a>
+          <a href="prestamos.html"><span class="nav-icon">⇄</span> Préstamos</a>
+          <a href="usuarios.html"><span class="nav-icon">♙</span> Usuarios</a>
+        </nav>
+
+        <div class="sidebar-note">
+          <span class="note-dot"></span>
+          <div>
+            <strong>Área de Biblioteca</strong>
+            <small>Panel general de control</small>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Área principal -->
+      <main class="main">
+        <!-- Cabecera -->
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">SISTEMA DE GESTIÓN</p>
+            <h2>Panel Principal</h2>
+          </div>
+          <div class="topbar-tag">Universidad de Guayaquil · Grupo G02</div>
+        </header>
+
+        <!-- Introducción -->
+        <section class="intro">
+          <div>
+            <h3>Bienvenido al Sistema de Gestión Bibliotecaria</h3>
+            <p>
+              Plataforma web para el control de inventario bibliográfico,
+              consulta de catálogo público y seguimiento de circulación de
+              libros.
+            </p>
+          </div>
+          <div class="date-chip">Primer Parcial · Avance de Prototipo</div>
+        </section>
+
+        <!-- Tarjetas de resumen -->
+        <section class="summary-grid" aria-label="Indicadores generales">
+          <article class="summary-card">
+            <span class="summary-label">Libros en Catálogo</span>
+            <strong>06</strong>
+            <small>Títulos registrados en acervo</small>
+          </article>
+
+          <article class="summary-card">
+            <span class="summary-label">Ejemplares Disponibles</span>
+            <strong>15</strong>
+            <small>Listos para préstamo en sala o domicilio</small>
+          </article>
+
+          <article class="summary-card">
+            <span class="summary-label">Préstamos Activos</span>
+            <strong>02</strong>
+            <small>Libros en poder de lectores</small>
+          </article>
+
+          <article class="summary-card">
+            <span class="summary-label">Devoluciones del Mes</span>
+            <strong>02</strong>
+            <small>Ejemplares reingresados en buen estado</small>
+          </article>
+        </section>
+
+        <!-- Acceso rápido a módulos -->
+        <section class="panel">
+          <div class="section-heading">
+            <div>
+              <span class="section-kicker">ARQUITECTURA DEL SISTEMA</span>
+              <h3>Módulos del Proyecto</h3>
+              <p>
+                Accede directamente a los submódulos desarrollados por los
+                integrantes del equipo.
+              </p>
+            </div>
+            <span class="section-number">01</span>
+          </div>
+
+          <div class="books-grid">
+            <!-- Módulo Juan Diego Molina -->
+            <article class="book-card">
+              <div class="book-card-top">
+                <span class="book-category">Consulta</span>
+                <span class="status status-available">Implementado</span>
+              </div>
+              <h4 class="book-title">Búsqueda de Libros</h4>
+              <p class="book-author">
+                Responsable: <strong>Juan Diego Molina Villacís</strong>
+              </p>
+              <div class="book-meta-grid">
+                <div class="book-meta-item">
+                  <small>Entidades</small>
+                  <span>Libro, Catálogo, Filtros</span>
+                </div>
+                <div class="book-meta-item">
+                  <small>Vistas</small>
+                  <span>Cuadrícula, Tabla y Ficha</span>
+                </div>
+              </div>
+              <div class="book-card-actions">
+                <a href="buscar.html" class="btn-principal"
+                  >Ingresar al Módulo</a
+                >
+              </div>
+            </article>
+
+            <!-- Módulo Lía Dávila -->
+            <article class="book-card">
+              <div class="book-card-top">
+                <span class="book-category">Inventario</span>
+                <span class="status status-available">Implementado</span>
+              </div>
+              <h4 class="book-title">Administración de Libros</h4>
+              <p class="book-author">
+                Responsable: <strong>Lía Alejandra Dávila Obando</strong>
+              </p>
+              <div class="book-meta-grid">
+                <div class="book-meta-item">
+                  <small>Entidades</small>
+                  <span>Libro, Autor, Editorial</span>
+                </div>
+                <div class="book-meta-item">
+                  <small>Operaciones</small>
+                  <span>Registro, Edición, Baja</span>
+                </div>
+              </div>
+              <div class="book-card-actions">
+                <a href="libros.html" class="btn-principal"
+                  >Ingresar al Módulo</a
+                >
+              </div>
+            </article>
+
+            <!-- Módulo Dylan Morquecho -->
+            <article class="book-card">
+              <div class="book-card-top">
+                <span class="book-category">Circulación</span>
+                <span class="status status-available">Implementado</span>
+              </div>
+              <h4 class="book-title">Gestión de Préstamos</h4>
+              <p class="book-author">
+                Responsable: <strong>Dylan Alexander Morquecho Crow</strong>
+              </p>
+              <div class="book-meta-grid">
+                <div class="book-meta-item">
+                  <small>Entidades</small>
+                  <span>Préstamo, Devolución</span>
+                </div>
+                <div class="book-meta-item">
+                  <small>Control</small>
+                  <span>Fechas, Usuario y Condición</span>
+                </div>
+              </div>
+              <div class="book-card-actions">
+                <a href="prestamos.html" class="btn-principal"
+                  >Ingresar al Módulo</a
+                >
+              </div>
+            </article>
+
+            <!-- Módulo David Segura -->
+            <article class="book-card">
+              <div class="book-card-top">
+                <span class="book-category">Seguridad</span>
+                <span class="status status-available">Implementado</span>
+              </div>
+              <h4 class="book-title">Control de Usuarios</h4>
+              <p class="book-author">
+                Responsable: <strong>David Samuel Segura Uvidia</strong>
+              </p>
+              <div class="book-meta-grid">
+                <div class="book-meta-item">
+                  <small>Entidades</small>
+                  <span>Usuario, Rol, Permiso</span>
+                </div>
+                <div class="book-meta-item">
+                  <small>Alcance</small>
+                  <span>Perfiles, Roles y Permisos</span>
+                </div>
+              </div>
+              <div class="book-card-actions">
+                <a href="usuarios.html" class="btn-principal"
+                  >Ingresar al Módulo</a
+                >
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Actividad reciente -->
+        <section class="panel">
+          <div class="section-heading">
+            <div>
+              <span class="section-kicker">ACTIVIDAD RECIENTE</span>
+              <h3>Últimos Movimientos de Circulación</h3>
+              <p>
+                Registro de préstamos y entregas efectuadas en el sistema
+                bibliotecario.
+              </p>
+            </div>
+            <span class="section-number">02</span>
+          </div>
+
+          <div class="tabla-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Código</th>
+                  <th>Usuario Lector</th>
+                  <th>Libro Solicitado</th>
+                  <th>Fecha de Operación</th>
+                  <th>Estado</th>
+                  <th>Acción</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>PR-01</td>
+                  <td><strong>Dylan Morquecho</strong></td>
+                  <td>Inteligencia emocional — Daniel Goleman</td>
+                  <td>18/11/2026</td>
+                  <td><span class="status status-active">Activo</span></td>
+                  <td>
+                    <a href="prestamos.html" class="btn-mini">Ver Préstamo</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td>PR-02</td>
+                  <td><strong>Carlos Ruiz</strong></td>
+                  <td>Don Quijote de la Mancha — Miguel de Cervantes</td>
+                  <td>19/11/2026</td>
+                  <td><span class="status status-active">Activo</span></td>
+                  <td>
+                    <a href="prestamos.html" class="btn-mini">Ver Préstamo</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td>DEV-01</td>
+                  <td><strong>Elena Mora</strong></td>
+                  <td>Cien años de soledad — Gabriel García Márquez</td>
+                  <td>22/11/2026</td>
+                  <td><span class="status status-returned">Devuelto</span></td>
+                  <td>
+                    <a href="prestamos.html" class="btn-mini">Ver Devolución</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Pie de página -->
+        <footer class="footer">
+          <span
+            >Sistema de Gestión de Biblioteca · Universidad de Guayaquil</span
+          >
+          <span>Desarrollo de Aplicaciones Web · Grupo G02</span>
+        </footer>
+      </main>
+    </div>
+  </body>
+</html>

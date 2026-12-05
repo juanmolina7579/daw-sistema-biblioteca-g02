@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistema Gestión de Biblioteca | Préstamos y devoluciones</title>
+    <link rel="stylesheet" href="../css/estilos-prestamos.css" />
+  </head>
+
+  <body>
+    <!--Esta parte es el lado izquierdo de Lista Libros Prestamos Usuarios e Inicio -->
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">B</div>
+          <div>
+            <h1>Sistema Gestión<br />de Biblioteca</h1>
+            <p>Universidad de Guayaquil</p>
+          </div>
+        </div>
+
+        <p class="nav-label">MENÚ PRINCIPAL</p>
+        <nav class="navigation" aria-label="Navegación principal">
+          <a href="index.html"><span class="nav-icon">⌂</span> Inicio</a>
+          <a href="buscar.html"
+            ><span class="nav-icon">🔍</span> Buscar Libros</a
+          >
+          <a href="libros.html"><span class="nav-icon">▤</span> Libros</a>
+          <a class="active" href="prestamos.html"
+            ><span class="nav-icon">⇄</span> Préstamos</a
+          >
+          <a href="usuarios.html"><span class="nav-icon">♙</span> Usuarios</a>
+        </nav>
+
+        <div class="sidebar-note">
+          <span class="note-dot"></span>
+          <div>
+            <strong>Área de biblioteca</strong>
+            <small>Gestión de circulación</small>
+          </div>
+        </div>
+      </aside>
+
+      <!--El cuerpo de todo prestamos y devoluciones-->
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">SISTEMA DE GESTIÓN</p>
+            <h2>Préstamos y devoluciones</h2>
+          </div>
+          <div class="topbar-tag">Universidad de Guayaquil</div>
+        </header>
+
+        <section class="intro">
+          <div>
+            <h3>Control de circulación de libros</h3>
+            <p>
+              Registro y seguimiento de los préstamos realizados a los usuarios
+              de la biblioteca.
+            </p>
+          </div>
+          <div class="date-chip">Primer parcial · Vista de diseño</div>
+        </section>
+
+        <section class="summary-grid" aria-label="Resumen de préstamos">
+          <article class="summary-card">
+            <span class="summary-label">Préstamos registrados</span>
+            <strong>03</strong>
+            <small>Registros de ejemplo</small>
+          </article>
+          <article class="summary-card">
+            <span class="summary-label">Préstamos activos</span>
+            <strong>02</strong>
+            <small>Libros fuera de biblioteca</small>
+          </article>
+          <article class="summary-card">
+            <span class="summary-label">Devoluciones registradas</span>
+            <strong>02</strong>
+            <small>Registros de ejemplo</small>
+          </article>
+        </section>
+
+        <!--Gestion de prestamos 01-->
+        <section class="panel" id="nuevo-prestamo">
+          <div class="section-heading">
+            <div>
+              <span class="section-kicker">GESTIÓN DE PRÉSTAMOS</span>
+              <h3>Registrar préstamo</h3>
+              <p>
+                Completa los datos del usuario, el libro y las fechas
+                correspondientes.
+              </p>
+            </div>
+            <span class="section-number">01</span>
+          </div>
+
+          <form class="loan-form" id="form-prestamo" novalidate>
+            <label>
+              Usuario
+              <select id="usuario-prestamo">
+                <option value="" selected>Seleccionar usuario</option>
+                <option>Dylan Morquecho</option>
+                <option>Ana Torres</option>
+                <option>Carlos Ruiz</option>
+                <option>Elena Mora</option>
+              </select>
+            </label>
+            <label>
+              Libro
+              <select id="libro-prestamo">
+                <option value="" selected>Seleccionar libro</option>
+                <option>Clean Code</option>
+                <option>Fundamentos de BD</option>
+                <option>Don Quijote de la Mancha</option>
+                <option>Inteligencia emocional</option>
+                <option>El principito</option>
+              </select>
+            </label>
+            <label>
+              Fecha de préstamo
+              <input type="date" id="fecha-prestamo" />
+            </label>
+            <label>
+              Fecha límite de devolución
+              <input type="date" id="fecha-limite" />
+            </label>
+            <div class="form-actions">
+              <button type="submit" class="button-primary">
+                Registrar préstamo
+              </button>
+              <span>Completa todos los campos para registrar el préstamo.</span>
+            </div>
+            <p
+              class="form-message"
+              id="mensaje-prestamo"
+              role="status"
+              aria-live="polite"
+            ></p>
+          </form>
+        </section>
+        <!--Fin Gestion de Prestamos-->
+
+        <!--Prestamos Registrados 02-->
+        <section class="panel" id="lista-prestamos">
+          <div class="section-heading table-heading">
+            <div>
+              <span class="section-kicker">SEGUIMIENTO</span>
+              <h3>Préstamos registrados</h3>
+              <p>
+                Listado de ejemplo para visualizar la información del módulo.
+              </p>
+            </div>
+            <span class="section-number">02</span>
+          </div>
+          <div class="table-tools">
+            <span class="table-caption">Listado de préstamos</span>
+            <span class="filter-label">Estado: <strong>Todos</strong></span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Usuario</th>
+                  <th>Libro</th>
+                  <th>Fecha de préstamo</th>
+                  <th>Fecha límite</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-prestamos">
+                <tr
+                  data-usuario="Dylan Morquecho"
+                  data-libro="Inteligencia emocional - Daniel Goleman"
+                  data-fecha="2026-11-18"
+                >
+                  <td>01</td>
+                  <td>Dylan Morquecho</td>
+                  <td>Inteligencia emocional - Daniel Goleman</td>
+                  <td>18/11/2026</td>
+                  <td>25/11/2026</td>
+                  <td><span class="status status-active">Activo</span></td>
+                </tr>
+                <tr
+                  data-usuario="Carlos Ruiz"
+                  data-libro="Don Quijote de la Mancha"
+                  data-fecha="2026-11-19"
+                >
+                  <td>02</td>
+                  <td>Carlos Ruiz</td>
+                  <td>Don Quijote de la Mancha</td>
+                  <td>19/11/2026</td>
+                  <td>26/11/2026</td>
+                  <td><span class="status status-active">Activo</span></td>
+                </tr>
+                <tr>
+                  <td>03</td>
+                  <td>Elena Mora</td>
+                  <td>Cien años de soledad</td>
+                  <td>15/11/2026</td>
+                  <td>22/11/2026</td>
+                  <td><span class="status status-returned">Devuelto</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <!--Fin Prestamos Registrados 02-->
+
+        <!--Control de Devoluciones 03-->
+        <section class="panel" id="devoluciones">
+          <div class="section-heading">
+            <div>
+              <span class="section-kicker">GESTIÓN DE DEVOLUCIONES</span>
+              <h3>Control de devoluciones</h3>
+              <p>
+                Registro de libros que han sido entregados nuevamente a la
+                biblioteca.
+              </p>
+            </div>
+            <span class="section-number">03</span>
+          </div>
+          <form class="loan-form" id="form-devolucion" novalidate>
+            <label>
+              Préstamo activo
+              <select id="prestamo-devolucion">
+                <option value="" selected>Seleccionar préstamo</option>
+                <option
+                  value="Dylan Morquecho|Inteligencia emocional - Daniel Goleman|2026-11-18"
+                >
+                  Dylan Morquecho — Inteligencia emocional
+                </option>
+                <option value="Carlos Ruiz|Don Quijote de la Mancha|2026-11-19">
+                  Carlos Ruiz — Don Quijote de la Mancha
+                </option>
+              </select>
+            </label>
+            <label>
+              Fecha de devolución
+              <input type="date" id="fecha-devolucion" />
+            </label>
+            <label>
+              Condición del libro
+              <select id="condicion-libro">
+                <option value="" selected>Seleccionar condición</option>
+                <option>Buen estado</option>
+                <option>Con daños</option>
+              </select>
+            </label>
+            <div class="form-actions">
+              <button type="submit" class="button-primary">
+                Registrar devolución
+              </button>
+              <span
+                >Selecciona el préstamo y registra la condición del libro.</span
+              >
+            </div>
+            <p
+              class="form-message"
+              id="mensaje-devolucion"
+              role="status"
+              aria-live="polite"
+            ></p>
+          </form>
+          <div class="table-wrap" style="margin-top: 18px">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Usuario</th>
+                  <th>Libro</th>
+                  <th>Fecha de devolución</th>
+                  <th>Condición del libro</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-devoluciones">
+                <tr>
+                  <td>01</td>
+                  <td>Elena Mora</td>
+                  <td>Cien años de soledad</td>
+                  <td>22/11/2026</td>
+                  <td>Buen estado</td>
+                  <td><span class="status status-returned">Recibido</span></td>
+                </tr>
+                <tr>
+                  <td>02</td>
+                  <td>María López</td>
+                  <td>La ciudad y los perros</td>
+                  <td>24/11/2026</td>
+                  <td>Buen estado</td>
+                  <td><span class="status status-returned">Recibido</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">
+            Los registros mostrados son ficticios y sirven únicamente como
+            contenido de demostración.
+          </p>
+        </section>
+        <!--Fin de Control de Devoluciones 03-->
+
+        <footer class="footer">
+          <span>Sistema Gestión de Biblioteca</span>
+          <span>Universidad de Guayaquil</span>
+        </footer>
+      </main>
+    </div>
+    <script src="../js/validaciones-prestamos.js"></script>
+  </body>
+</html>

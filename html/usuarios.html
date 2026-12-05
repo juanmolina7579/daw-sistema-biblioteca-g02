@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistema Gestión de Biblioteca | Control de usuarios</title>
+    <link rel="stylesheet" href="../css/estilos-usuarios.css" />
+  </head>
+
+  <body>
+    <!--Lado izquierdo: menú principal (igual que en Préstamos)-->
+    <div class="app">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">B</div>
+          <div>
+            <h1>Sistema Gestión<br />de Biblioteca</h1>
+            <p>Universidad de Guayaquil</p>
+          </div>
+        </div>
+
+        <p class="nav-label">MENÚ PRINCIPAL</p>
+        <nav class="navigation" aria-label="Navegación principal">
+          <a href="index.html"><span class="nav-icon">⌂</span> Inicio</a>
+          <a href="buscar.html"
+            ><span class="nav-icon">🔍</span> Buscar Libros</a
+          >
+          <a href="libros.html"><span class="nav-icon">▤</span> Libros</a>
+          <a href="prestamos.html"><span class="nav-icon">⇄</span> Préstamos</a>
+          <a class="active" href="usuarios.html"
+            ><span class="nav-icon">♙</span> Usuarios</a
+          >
+        </nav>
+
+        <div class="sidebar-note">
+          <span class="note-dot"></span>
+          <div>
+            <strong>Área de biblioteca</strong>
+            <small>Control de usuarios y roles</small>
+          </div>
+        </div>
+      </aside>
+
+      <!--Cuerpo del módulo Control de usuarios-->
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">SISTEMA DE GESTIÓN</p>
+            <h2>Control de usuarios</h2>
+          </div>
+          <div class="topbar-tag">Universidad de Guayaquil</div>
+        </header>
+
+        <section class="intro">
+          <div>
+            <h3>Administración de usuarios, roles y permisos</h3>
+            <p>
+              Registro, actualización, desactivación y consulta de las cuentas
+              de la biblioteca.
+            </p>
+          </div>
+          <div class="date-chip">Primer parcial · Vista de diseño</div>
+        </section>
+
+        <section class="summary-grid" aria-label="Resumen de usuarios">
+          <article class="summary-card">
+            <span class="summary-label">Usuarios registrados</span>
+            <strong>05</strong>
+            <small>Registros de ejemplo</small>
+          </article>
+          <article class="summary-card">
+            <span class="summary-label">Cuentas activas</span>
+            <strong>04</strong>
+            <small>Con acceso a la plataforma</small>
+          </article>
+          <article class="summary-card">
+            <span class="summary-label">Cuentas desactivadas</span>
+            <strong>01</strong>
+            <small>Sin acceso a la plataforma</small>
+          </article>
+        </section>
+
+        <!--Registrar usuario 01-->
+        <section class="panel" id="nuevo-usuario">
+          <div class="section-heading">
+            <div>
+              <span class="section-kicker">GESTIÓN DE USUARIOS</span>
+              <h3>Registrar nuevo usuario</h3>
+              <p>
+                Crea una cuenta y asigna su rol y permiso dentro de la
+                plataforma.
+              </p>
+            </div>
+            <span class="section-number">01</span>
+          </div>
+
+          <form class="loan-form" id="form-registro" novalidate>
+            <label>
+              Nombre completo
+              <input
+                type="text"
+                id="reg-nombre"
+                name="nombre"
+                placeholder="Ej. Dylan Morquecho"
+                autocomplete="off"
+              />
+              <small
+                class="error-msg"
+                id="reg-nombre-error"
+                aria-live="polite"
+              ></small>
+            </label>
+            <label>
+              Correo institucional
+              <input
+                type="text"
+                id="reg-correo"
+                name="correo"
+                placeholder="usuario@ug.edu.ec"
+                autocomplete="off"
+              />
+              <small
+                class="error-msg"
+                id="reg-correo-error"
+                aria-live="polite"
+              ></small>
+            </label>
+            <label>
+              Rol
+              <select id="reg-rol" name="rol">
+                <option selected disabled>Seleccionar rol</option>
+                <option>Administrador</option>
+                <option>Bibliotecario</option>
+                <option>Estudiante</option>
+              </select>
+              <small
+                class="error-msg"
+                id="reg-rol-error"
+                aria-live="polite"
+              ></small>
+            </label>
+            <label>
+              Permiso
+              <select id="reg-permiso" name="permiso">
+                <option selected disabled>Seleccionar permiso</option>
+                <option>Control total</option>
+                <option>Gestionar préstamos</option>
+                <option>Solo consulta</option>
+              </select>
+              <small
+                class="error-msg"
+                id="reg-permiso-error"
+                aria-live="polite"
+              ></small>
+            </label>
+            <div class="form-actions">
+              <button type="submit" class="button-primary">
+                Registrar usuario
+              </button>
+              <span
+                class="form-message"
+                id="reg-mensaje"
+                role="status"
+                aria-live="polite"
+              ></span>
+            </div>
+          </form>
+        </section>
+        <!--Fin Registrar usuario-->
+
+        <!--Usuarios registrados 02: consultar, editar, desactivar y eliminar-->
+        <section class="panel" id="lista-usuarios">
+          <div class="section-heading table-heading">
+            <div>
+              <span class="section-kicker">CONSULTA</span>
+              <h3>Usuarios registrados</h3>
+              <p>
+                Consulta el estado de cada cuenta y edita, desactiva o elimina
+                usuarios.
+              </p>
+            </div>
+            <span class="section-number">02</span>
+          </div>
+
+          <div class="filters">
+            <input type="search" placeholder="Buscar por nombre o correo" />
+            <select aria-label="Filtrar por rol">
+              <option>Rol: Todos</option>
+              <option>Administrador</option>
+              <option>Bibliotecario</option>
+              <option>Estudiante</option>
+            </select>
+            <select aria-label="Filtrar por estado">
+              <option>Estado: Todos</option>
+              <option>Activo</option>
+              <option>Desactivado</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Usuario</th>
+                  <th>Rol</th>
+                  <th>Permiso</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>01</td>
+                  <td>Dylan Morquecho</td>
+                  <td>
+                    <span class="status status-admin">Administrador</span>
+                  </td>
+                  <td>Control total</td>
+                  <td><span class="status status-active">Activo</span></td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button">Editar</button
+                      ><button type="button">Desactivar</button
+                      ><button type="button" class="danger">Eliminar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>02</td>
+                  <td>Ana Torres</td>
+                  <td>
+                    <span class="status status-returned">Bibliotecario</span>
+                  </td>
+                  <td>Gestionar préstamos</td>
+                  <td><span class="status status-active">Activo</span></td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button">Editar</button
+                      ><button type="button">Desactivar</button
+                      ><button type="button" class="danger">Eliminar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>03</td>
+                  <td>Carlos Ruiz</td>
+                  <td>
+                    <span class="status status-returned">Estudiante</span>
+                  </td>
+                  <td>Solo consulta</td>
+                  <td><span class="status status-active">Activo</span></td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button">Editar</button
+                      ><button type="button">Desactivar</button
+                      ><button type="button" class="danger">Eliminar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>04</td>
+                  <td>Elena Mora</td>
+                  <td>
+                    <span class="status status-returned">Estudiante</span>
+                  </td>
+                  <td>Solo consulta</td>
+                  <td><span class="status status-active">Activo</span></td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button">Editar</button
+                      ><button type="button">Desactivar</button
+                      ><button type="button" class="danger">Eliminar</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>05</td>
+                  <td>María López</td>
+                  <td>
+                    <span class="status status-returned">Estudiante</span>
+                  </td>
+                  <td>Solo consulta</td>
+                  <td>
+                    <span class="status status-inactive">Desactivado</span>
+                  </td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button">Editar</button
+                      ><button type="button">Activar</button
+                      ><button type="button" class="danger">Eliminar</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <!--Fin Usuarios registrados-->
+
+        <!--Editar usuario 03-->
+        <section class="panel" id="editar-usuario">
+          <div class="section-heading">
+            <div>
+              <span class="section-kicker">ACTUALIZACIÓN</span>
+              <h3>Editar información de perfil</h3>
+              <p>Actualiza los datos del usuario seleccionado en la tabla.</p>
+            </div>
+            <span class="section-number">03</span>
+          </div>
+
+          <form class="loan-form" id="form-edicion" novalidate>
+            <label>
+              Nombre completo
+              <input
+                type="text"
+                id="edit-nombre"
+                name="nombre"
+                value="Carlos Ruiz"
+                autocomplete="off"
+              />
+              <small
+                class="error-msg"
+                id="edit-nombre-error"
+                aria-live="polite"
+              ></small>
+            </label>
+            <label>
+              Correo institucional
+              <input
+                type="text"
+                id="edit-correo"
+                name="correo"
+                value="carlos.ruiz@ug.edu.ec"
+                autocomplete="off"
+              />
+              <small
+                class="error-msg"
+                id="edit-correo-error"
+                aria-live="polite"
+              ></small>
+            </label>
+            <label>
+              Rol
+              <select id="edit-rol" name="rol">
+                <option>Administrador</option>
+                <option>Bibliotecario</option>
+                <option selected>Estudiante</option>
+              </select>
+              <small
+                class="error-msg"
+                id="edit-rol-error"
+                aria-live="polite"
+              ></small>
+            </label>
+            <label>
+              Permiso
+              <select id="edit-permiso" name="permiso">
+                <option>Control total</option>
+                <option>Gestionar préstamos</option>
+                <option selected>Solo consulta</option>
+              </select>
+              <small
+                class="error-msg"
+                id="edit-permiso-error"
+                aria-live="polite"
+              ></small>
+            </label>
+            <label class="full">
+              Descripción
+              <input
+                type="text"
+                id="edit-descripcion"
+                name="descripcion"
+                value="Estudiante de la Universidad de Guayaquil"
+                autocomplete="off"
+              />
+              <small
+                class="error-msg"
+                id="edit-descripcion-error"
+                aria-live="polite"
+              ></small>
+            </label>
+            <div class="form-actions">
+              <button type="submit" class="button-primary">
+                Guardar cambios
+              </button>
+              <button type="button" class="button-secondary">
+                Desactivar cuenta
+              </button>
+              <button type="button" class="button-danger">
+                Eliminar cuenta
+              </button>
+              <span
+                class="form-message"
+                id="edit-mensaje"
+                role="status"
+                aria-live="polite"
+              ></span>
+            </div>
+          </form>
+        </section>
+        <!--Fin Editar usuario-->
+
+        <!--Perfil e historial 04-->
+        <section class="panel" id="perfil-historial">
+          <div class="section-heading">
+            <div>
+              <span class="section-kicker">HISTORIAL</span>
+              <h3>Perfil e historial del usuario</h3>
+              <p>
+                Información de la cuenta y libros solicitados por el usuario.
+              </p>
+            </div>
+            <span class="section-number">04</span>
+          </div>
+
+          <div class="profile">
+            <img src="../img/profile.png" alt="Foto de perfil" />
+            <div>
+              <h4>Carlos Ruiz</h4>
+              <p>Estudiante de la Universidad de Guayaquil</p>
+              <div class="profile-meta">
+                <span class="status status-returned">Estudiante</span>
+                <span class="status status-active">Activo</span>
+              </div>
+            </div>
+          </div>
+
+          <h4 class="subtitle">Libros solicitados</h4>
+          <div class="Libreria">
+            <div class="libros">
+              <img
+                src="../img/libroimg1.jpg"
+                alt="Inteligencia emocional"
+                class="cubierta"
+              />
+              <p>Inteligencia emocional</p>
+              <p>7 días de retorno</p>
+            </div>
+            <div class="libros">
+              <img
+                src="../img/libroimg2.jpg"
+                alt="Don Quijote de la Mancha"
+                class="cubierta"
+              />
+              <p>Don Quijote de la Mancha</p>
+              <p>7 días de retorno</p>
+            </div>
+            <div class="libros">
+              <img
+                src="../img/libroimg3.jpg"
+                alt="Cien años de soledad"
+                class="cubierta"
+              />
+              <p>Cien años de soledad</p>
+              <p>7 días de retorno</p>
+            </div>
+          </div>
+
+          <h4 class="subtitle">Historial de actividad</h4>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Libro</th>
+                  <th>Fecha de préstamo</th>
+                  <th>Fecha límite</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>01</td>
+                  <td>Don Quijote de la Mancha</td>
+                  <td>19/11/2026</td>
+                  <td>26/11/2026</td>
+                  <td><span class="status status-active">Activo</span></td>
+                </tr>
+                <tr>
+                  <td>02</td>
+                  <td>Cien años de soledad</td>
+                  <td>02/11/2026</td>
+                  <td>09/11/2026</td>
+                  <td><span class="status status-returned">Devuelto</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <!--Fin Perfil e historial-->
+
+        <!--Roles y permisos 05-->
+        <section class="panel" id="roles-permisos">
+          <div class="section-heading">
+            <div>
+              <span class="section-kicker">CONTROL DE ACCESO</span>
+              <h3>Roles y permisos</h3>
+              <p>Qué puede hacer cada rol dentro de la plataforma.</p>
+            </div>
+            <span class="section-number">05</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Rol</th>
+                  <th>Permiso</th>
+                  <th>Acciones permitidas</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Administrador</td>
+                  <td>Control total</td>
+                  <td>
+                    <span class="perm">Registrar</span
+                    ><span class="perm">Editar</span
+                    ><span class="perm">Eliminar</span
+                    ><span class="perm">Consultar</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Bibliotecario</td>
+                  <td>Gestionar préstamos</td>
+                  <td>
+                    <span class="perm">Registrar</span
+                    ><span class="perm">Editar</span
+                    ><span class="perm">Consultar</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Estudiante</td>
+                  <td>Solo consulta</td>
+                  <td><span class="perm">Consultar</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">
+            Los registros mostrados son ficticios y sirven únicamente como
+            contenido de demostración.
+          </p>
+        </section>
+        <!--Fin Roles y permisos-->
+
+        <footer class="footer">
+          <span>Sistema Gestión de Biblioteca</span>
+          <span>Universidad de Guayaquil</span>
+        </footer>
+      </main>
+    </div>
+    <script src="../js/validaciones-usuarios.js"></script>
+  </body>
+</html>
